@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat - AI Virtual Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>AI Assistant</h1>
+                <p>Welcome, {{ username }}!</p>
+            </div>
+
+            <a class="button primary full-width" href="/new_chat">+ New Chat</a>
+
+            <div class="conversation-list">
+                <h2>Previous Chats</h2>
+
+                {% if conversations %}
+                    {% for conversation in conversations %}
+                        <div class="conversation-item {% if conversation.conversation_id == current_conversation.conversation_id %}active{% endif %}">
+                            <a class="conversation-title" href="/chat/{{ conversation.conversation_id }}">
+                                {{ conversation.title }}
+                            </a>
+                            <a class="delete-link" href="/delete_chat/{{ conversation.conversation_id }}"
+                               onclick="return confirm('Are you sure you want to delete this chat?');">
+                                Delete
+                            </a>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="muted">No previous chats yet.</p>
+                {% endif %}
+            </div>
+
+            <a class="logout-link" href="/logout">Logout</a>
+        </aside>
+
+        <main class="chat-panel">
+            <div class="chat-header">
+                <div>
+                    <p class="eyebrow">Current Conversation</p>
+                    <h2>{{ current_conversation.title }}</h2>
+                </div>
+            </div>
+
+            <div class="messages-area">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message-row {% if message.sender == 'User' %}user-row{% else %}assistant-row{% endif %}">
+                            <div class="message-bubble {% if message.sender == 'User' %}user-bubble{% else %}assistant-bubble{% endif %}">
+                                <span class="message-sender">{{ message.sender }}</span>
+                                <div class="message-text">{{ message.content }}</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <h3>No messages yet</h3>
+                        <p>Start a conversation below.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div id="loading-message" class="loading-message hidden">
+                Assistant is thinking...
+            </div>
+
+            <form method="POST" class="chat-form" id="chat-form">
+                <input type="text" name="message" id="message-input" placeholder="Type your message..." required autocomplete="off">
+                <button type="submit" id="send-button">Send</button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        const form = document.getElementById("chat-form");
+        const sendButton = document.getElementById("send-button");
+        const loadingMessage = document.getElementById("loading-message");
+
+        form.addEventListener("submit", function () {
+            sendButton.disabled = true;
+            sendButton.textContent = "Thinking...";
+            loadingMessage.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>

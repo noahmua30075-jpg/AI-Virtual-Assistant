@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Virtual Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="hero-card">
+            <p class="eyebrow">Final Project</p>
+            <h1>AI-Powered Virtual Assistant</h1>
+            <p class="hero-text">
+                A Flask web application with user accounts, saved conversations,
+                SQLite database storage, and AI-generated responses through the Gemini API.
+            </p>
+
+            <div class="hero-actions">
+                <a class="button primary" href="/register">Create Account</a>
+                <a class="button secondary" href="/login">Login</a>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h2>User Authentication</h2>
+                <p>Users can register, log in, and log out securely using hashed passwords.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>AI Chat</h2>
+                <p>The assistant sends user messages to Gemini and displays generated responses.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>Conversation History</h2>
+                <p>Messages and conversations are stored in SQLite and can be reopened later.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

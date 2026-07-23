@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - AI Virtual Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Create Account</h1>
+            <p class="muted">Register to save conversations and chat history.</p>
+
+            {% if message %}
+                <p class="alert">{{ message }}</p>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+                <label>Username</label>
+                <input type="text" name="username" required>
+
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <button type="submit" class="button primary full-width">Register</button>
+            </form>
+
+            <p class="auth-link">Already have an account? <a href="/login">Login here</a></p>
+            <p class="auth-link"><a href="/">Back to home</a></p>
+        </div>
+    </div>
+</body>
+</html>
